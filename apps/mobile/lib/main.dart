@@ -335,6 +335,20 @@ class _DashboardScreenState extends State<DashboardScreen> {
     });
   }
 
+  bool _isNewerVersion(String latestStr, String currentStr) {
+    try {
+      final lParts = latestStr.replaceAll('v', '').trim().split('.').map((e) => int.tryParse(e) ?? 0).toList();
+      final cParts = currentStr.replaceAll('v', '').trim().split('.').map((e) => int.tryParse(e) ?? 0).toList();
+      for (int i = 0; i < max(lParts.length, cParts.length); i++) {
+        final l = i < lParts.length ? lParts[i] : 0;
+        final c = i < cParts.length ? cParts[i] : 0;
+        if (l > c) return true;
+        if (l < c) return false;
+      }
+    } catch (_) {}
+    return false;
+  }
+
   Future<void> _checkForUpdates(bool silent) async {
     try {
       final response = await http.get(
@@ -346,7 +360,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
         final data = json.decode(response.body);
         final latestVersion = data['tag_name']?.toString().replaceAll('v', '') ?? '';
         
-        if (latestVersion.isNotEmpty && latestVersion != _currentVersion) {
+        if (latestVersion.isNotEmpty && _isNewerVersion(latestVersion, _currentVersion)) {
           String? downloadUrl;
           final assets = data['assets'] as List?;
           if (assets != null) {
