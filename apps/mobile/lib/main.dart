@@ -221,6 +221,32 @@ final Map<String, Map<String, String>> _translations = {
   }
 };
 
+final List<Map<String, String>> _fractionData = [
+  {'fraction': '1', 'percentDisplay': '100%', 'promptFrac': '1 = ? %', 'ansFrac': '100', 'promptPerc': '100% = ?', 'ansPerc': '1'},
+  {'fraction': '1/2', 'percentDisplay': '50%', 'promptFrac': '1/2 = ? %', 'ansFrac': '50', 'promptPerc': '50% = 1/?', 'ansPerc': '2'},
+  {'fraction': '1/3', 'percentDisplay': '33.33% = 33 ⅓%', 'promptFrac': '1/3 = ? %', 'ansFrac': '33.33', 'promptPerc': '33.33% = 1/?', 'ansPerc': '3'},
+  {'fraction': '1/4', 'percentDisplay': '25%', 'promptFrac': '1/4 = ? %', 'ansFrac': '25', 'promptPerc': '25% = 1/?', 'ansPerc': '4'},
+  {'fraction': '1/5', 'percentDisplay': '20%', 'promptFrac': '1/5 = ? %', 'ansFrac': '20', 'promptPerc': '20% = 1/?', 'ansPerc': '5'},
+  {'fraction': '1/6', 'percentDisplay': '16.66% = 16 ⅔%', 'promptFrac': '1/6 = ? %', 'ansFrac': '16.66', 'promptPerc': '16.66% = 1/?', 'ansPerc': '6'},
+  {'fraction': '1/7', 'percentDisplay': '14.28% = 14 ⅔%', 'promptFrac': '1/7 = ? %', 'ansFrac': '14.28', 'promptPerc': '14.28% = 1/?', 'ansPerc': '7'},
+  {'fraction': '1/8', 'percentDisplay': '12.5% = 12 ½%', 'promptFrac': '1/8 = ? %', 'ansFrac': '12.5', 'promptPerc': '12.5% = 1/?', 'ansPerc': '8'},
+  {'fraction': '1/9', 'percentDisplay': '11.11% = 11 ⅑%', 'promptFrac': '1/9 = ? %', 'ansFrac': '11.11', 'promptPerc': '11.11% = 1/?', 'ansPerc': '9'},
+  {'fraction': '1/10', 'percentDisplay': '10%', 'promptFrac': '1/10 = ? %', 'ansFrac': '10', 'promptPerc': '10% = 1/?', 'ansPerc': '10'},
+  {'fraction': '1/11', 'percentDisplay': '9.09% = 9 ¹/₁₁%', 'promptFrac': '1/11 = ? %', 'ansFrac': '9.09', 'promptPerc': '9.09% = 1/?', 'ansPerc': '11'},
+  {'fraction': '1/12', 'percentDisplay': '8.33% = 8 ⅓%', 'promptFrac': '1/12 = ? %', 'ansFrac': '8.33', 'promptPerc': '8.33% = 1/?', 'ansPerc': '12'},
+  {'fraction': '1/13', 'percentDisplay': '7.69% = 7 ⁹/₁₃%', 'promptFrac': '1/13 = ? %', 'ansFrac': '7.69', 'promptPerc': '7.69% = 1/?', 'ansPerc': '13'},
+  {'fraction': '1/14', 'percentDisplay': '7.14% = 7 ⅐%', 'promptFrac': '1/14 = ? %', 'ansFrac': '7.14', 'promptPerc': '7.14% = 1/?', 'ansPerc': '14'},
+  {'fraction': '1/15', 'percentDisplay': '6.66% = 6 ⅔%', 'promptFrac': '1/15 = ? %', 'ansFrac': '6.66', 'promptPerc': '6.66% = 1/?', 'ansPerc': '15'},
+  {'fraction': '1/16', 'percentDisplay': '6.25%', 'promptFrac': '1/16 = ? %', 'ansFrac': '6.25', 'promptPerc': '6.25% = 1/?', 'ansPerc': '16'},
+  {'fraction': '1/18', 'percentDisplay': '5.55% = 5 ⁵/₉%', 'promptFrac': '1/18 = ? %', 'ansFrac': '5.55', 'promptPerc': '5.55% = 1/?', 'ansPerc': '18'},
+  {'fraction': '1/20', 'percentDisplay': '5%', 'promptFrac': '1/20 = ? %', 'ansFrac': '5', 'promptPerc': '5% = 1/?', 'ansPerc': '20'},
+  {'fraction': '1/24', 'percentDisplay': '4.16% = 4 ⅙%', 'promptFrac': '1/24 = ? %', 'ansFrac': '4.16', 'promptPerc': '4.16% = 1/?', 'ansPerc': '24'},
+  {'fraction': '1/25', 'percentDisplay': '4%', 'promptFrac': '1/25 = ? %', 'ansFrac': '4', 'promptPerc': '4% = 1/?', 'ansPerc': '25'},
+  {'fraction': '1/30', 'percentDisplay': '3.33% = 3 ⅓%', 'promptFrac': '1/30 = ? %', 'ansFrac': '3.33', 'promptPerc': '3.33% = 1/?', 'ansPerc': '30'},
+  {'fraction': '1/40', 'percentDisplay': '2.5%', 'promptFrac': '1/40 = ? %', 'ansFrac': '2.5', 'promptPerc': '2.5% = 1/?', 'ansPerc': '40'},
+  {'fraction': '1/50', 'percentDisplay': '2%', 'promptFrac': '1/50 = ? %', 'ansFrac': '2', 'promptPerc': '2% = 1/?', 'ansPerc': '50'},
+];
+
 class DashboardScreen extends StatefulWidget {
   final String lang;
   final ThemeMode themeMode;
@@ -259,6 +285,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
   dynamic _selectedDuration = 60; // 30, 60, 120, 300, or 'custom'
   int _customDurationVal = 90;
 
+  // Custom Limit Ranges
+  int _tableLimit = 30;   // Multiplication tables up to 30
+  int _squareLimit = 50; // Squares 1 to 50
+  int _cubeLimit = 50;   // Cubes 1 to 50
+
   int _currentIndex = 0;
 
   final Map<String, String> _topics = {
@@ -266,10 +297,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
     'sub': 'Subtraction (-)',
     'mul': 'Multiplication (×)',
     'div': 'Division (÷)',
-    'sqrt': 'Square Root (√)',
-    'cbrt': 'Cube Root (∛)',
     'sq': 'Squares (x²)',
     'cb': 'Cubes (x³)',
+    'frac': 'Fraction to % (a/b)',
   };
 
   final Map<String, String> _levels = {
@@ -508,6 +538,51 @@ class _DashboardScreenState extends State<DashboardScreen> {
     _loadScores();
   }
 
+  void _showFractionReferenceChart() {
+    final isDark = widget.themeMode == ThemeMode.dark;
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: isDark ? const Color(0xFF0A0A0A) : const Color(0xFFFFFFFF),
+        title: Text(
+          widget.lang == 'en' ? 'Fraction ↔ Percentage Speed Chart' : 'भिन्न ↔ प्रतिशत गति चार्ट',
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+        ),
+        content: SizedBox(
+          width: double.maxFinite,
+          height: 420,
+          child: ListView.builder(
+            itemCount: _fractionData.length,
+            itemBuilder: (context, index) {
+              final item = _fractionData[index];
+              return Container(
+                margin: const EdgeInsets.only(bottom: 6),
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: isDark ? const Color(0xFF222222) : const Color(0xFFEBEBEB)),
+                  color: isDark ? const Color(0xFF171717) : const Color(0xFFF9FAFB),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(item['fraction']!, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 15)),
+                    Text(item['percentDisplay']!, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.cyan, fontFamily: 'monospace', fontSize: 13)),
+                  ],
+                ),
+              );
+            },
+          ),
+        ),
+        actions: [
+          ElevatedButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Close'),
+          )
+        ],
+      ),
+    );
+  }
 
   void _showAuthModal(String mode) {
     showModalBottomSheet(
@@ -916,8 +991,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     children: [
                       ..._topics.entries.map((entry) {
                         final isSelected = _selectedTopics.contains(entry.key);
-                        // In dark mode the selected bg is near-white (0xFFEDEDED) → use black text
-                        // In light mode the selected bg is near-black (0xFF171717) → use white text
                         final selectedTextColor = isDark ? Colors.black : Colors.white;
                         final unselectedTextColor = isDark ? const Color(0xFFCCCCCC) : const Color(0xFF444444);
                         return ChoiceChip(
@@ -946,16 +1019,16 @@ class _DashboardScreenState extends State<DashboardScreen> {
                           style: TextStyle(
                             fontSize: 11,
                             fontWeight: FontWeight.w500,
-                            color: _selectedTopics.length == 8
+                            color: _selectedTopics.length == 7
                                 ? (isDark ? Colors.black : Colors.white)
                                 : (isDark ? const Color(0xFFCCCCCC) : const Color(0xFF444444)),
                           ),
                         ),
-                        selected: _selectedTopics.length == 8,
+                        selected: _selectedTopics.length == 7,
                         onSelected: (selected) {
                           setState(() {
                             if (selected) {
-                              _selectedTopics = ['add', 'sub', 'mul', 'div', 'sqrt', 'cbrt', 'sq', 'cb'];
+                              _selectedTopics = ['add', 'sub', 'mul', 'div', 'sq', 'cb', 'frac'];
                             } else {
                               _selectedTopics = ['add'];
                             }
@@ -967,6 +1040,62 @@ class _DashboardScreenState extends State<DashboardScreen> {
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                       )
                     ],
+                  ),
+                  const SizedBox(height: 16),
+
+                  // Multiplication Tables Limit (Up to 30)
+                  if (_selectedTopics.contains('mul')) ...[
+                    const Text('Multiplication Table Limit (up to 30)', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: Colors.grey, fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 6,
+                      children: [10, 15, 20, 25, 30].map((val) => ChoiceChip(
+                        label: Text('Up to $val', style: const TextStyle(fontSize: 11)),
+                        selected: _tableLimit == val,
+                        onSelected: (sel) => setState(() => _tableLimit = val),
+                      )).toList(),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+
+                  // Squares Limit (Up to 50)
+                  if (_selectedTopics.contains('sq')) ...[
+                    const Text('Squares Limit (1 to 50)', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: Colors.grey, fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 6,
+                      children: [10, 20, 30, 40, 50].map((val) => ChoiceChip(
+                        label: Text('1 to $val', style: const TextStyle(fontSize: 11)),
+                        selected: _squareLimit == val,
+                        onSelected: (sel) => setState(() => _squareLimit = val),
+                      )).toList(),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+
+                  // Cubes Limit (Up to 50)
+                  if (_selectedTopics.contains('cb')) ...[
+                    const Text('Cubes Limit (1 to 50)', style: TextStyle(fontFamily: 'monospace', fontSize: 11, color: Colors.grey, fontWeight: FontWeight.bold)),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 6,
+                      children: [10, 20, 30, 40, 50].map((val) => ChoiceChip(
+                        label: Text('1 to $val', style: const TextStyle(fontSize: 11)),
+                        selected: _cubeLimit == val,
+                        onSelected: (sel) => setState(() => _cubeLimit = val),
+                      )).toList(),
+                    ),
+                    const SizedBox(height: 12),
+                  ],
+
+                  OutlinedButton.icon(
+                    onPressed: _showFractionReferenceChart,
+                    icon: const Icon(Icons.menu_book, size: 16),
+                    label: const Text('Fraction ↔ % Reference Chart', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                    style: OutlinedButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                    ),
                   ),
                   const SizedBox(height: 16),
 
@@ -1051,6 +1180,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
                     duration: sessionDuration,
                     lang: widget.lang,
                     currentUser: _currentUser,
+                    tableLimit: _tableLimit,
+                    squareLimit: _squareLimit,
+                    cubeLimit: _cubeLimit,
                   ),
                 ),
               );
@@ -1483,6 +1615,9 @@ class PracticeSessionScreen extends StatefulWidget {
   final int duration;
   final String lang;
   final Map<String, dynamic>? currentUser;
+  final int tableLimit;
+  final int squareLimit;
+  final int cubeLimit;
 
   const PracticeSessionScreen({
     super.key,
@@ -1492,6 +1627,9 @@ class PracticeSessionScreen extends StatefulWidget {
     required this.duration,
     required this.lang,
     this.currentUser,
+    this.tableLimit = 30,
+    this.squareLimit = 50,
+    this.cubeLimit = 50,
   });
 
   @override
@@ -1505,7 +1643,7 @@ class _PracticeSessionScreenState extends State<PracticeSessionScreen> {
   Timer? _timer;
 
   String _questionText = '';
-  int _correctAnswer = 0;
+  dynamic _correctAnswer = 0;
   String _inputBuffer = '';
   bool _gameEnded = false;
 
@@ -1537,96 +1675,67 @@ class _PracticeSessionScreenState extends State<PracticeSessionScreen> {
     });
   }
 
+  bool _checkAnswerMatch(String inputVal, dynamic expected) {
+    final cleanInput = inputVal.trim().toLowerCase().replaceAll('%', '');
+    final cleanExpected = expected.toString().trim().toLowerCase().replaceAll('%', '');
+    if (cleanInput == cleanExpected) return true;
+    final n1 = double.tryParse(cleanInput);
+    final n2 = double.tryParse(cleanExpected);
+    if (n1 != null && n2 != null) {
+      return (n1 - n2).abs() < 0.02;
+    }
+    return false;
+  }
+
   void _generateNextQuestion() {
     final rand = Random();
     String currentTopic = widget.topics[rand.nextInt(widget.topics.length)];
 
-    int n1, n2, ans;
+    int n1, n2;
+    dynamic ans;
     String text;
 
     int randomRange(int min, int max) => min + rand.nextInt(max - min + 1);
 
-    switch (widget.level) {
-      case 'easy':
-        if (currentTopic == 'add') {
-          n1 = randomRange(1, 20); n2 = randomRange(1, 20); ans = n1 + n2; text = '$n1 + $n2';
-        } else if (currentTopic == 'sub') {
-          n1 = randomRange(5, 20); n2 = randomRange(1, n1 - 1); ans = n1 - n2; text = '$n1 - $n2';
-        } else if (currentTopic == 'mul') {
-          n1 = randomRange(1, 10); n2 = randomRange(1, 10); ans = n1 * n2; text = '$n1 × $n2';
-        } else if (currentTopic == 'div') {
-          n2 = randomRange(1, 10); ans = randomRange(1, 10); n1 = n2 * ans; text = '$n1 ÷ $n2';
-        } else if (currentTopic == 'sqrt') {
-          ans = randomRange(2, 10); n1 = ans * ans; text = '√$n1';
-        } else if (currentTopic == 'cbrt') {
-          ans = randomRange(2, 5); n1 = ans * ans * ans; text = '∛$n1';
-        } else if (currentTopic == 'sq') {
-          ans = randomRange(2, 12); n1 = ans; text = '$n1²';
-        } else { // cb
-          ans = randomRange(2, 5); n1 = ans; text = '$n1³';
-        }
-        break;
-
-      case 'medium':
-        if (currentTopic == 'add') {
-          n1 = randomRange(10, 100); n2 = randomRange(10, 100); ans = n1 + n2; text = '$n1 + $n2';
-        } else if (currentTopic == 'sub') {
-          n1 = randomRange(20, 100); n2 = randomRange(10, n1 - 5); ans = n1 - n2; text = '$n1 - $n2';
-        } else if (currentTopic == 'mul') {
-          n1 = randomRange(2, 15); n2 = randomRange(2, 15); ans = n1 * n2; text = '$n1 × $n2';
-        } else if (currentTopic == 'div') {
-          n2 = randomRange(2, 12); ans = randomRange(2, 12); n1 = n2 * ans; text = '$n1 ÷ $n2';
-        } else if (currentTopic == 'sqrt') {
-          ans = randomRange(11, 20); n1 = ans * ans; text = '√$n1';
-        } else if (currentTopic == 'cbrt') {
-          ans = randomRange(6, 10); n1 = ans * ans * ans; text = '∛$n1';
-        } else if (currentTopic == 'sq') {
-          ans = randomRange(13, 25); n1 = ans; text = '$n1²';
-        } else { // cb
-          ans = randomRange(6, 10); n1 = ans; text = '$n1³';
-        }
-        break;
-
-      case 'hard':
-        if (currentTopic == 'add') {
-          n1 = randomRange(100, 1000); n2 = randomRange(100, 1000); ans = n1 + n2; text = '$n1 + $n2';
-        } else if (currentTopic == 'sub') {
-          n1 = randomRange(200, 1000); n2 = randomRange(100, n1 - 10); ans = n1 - n2; text = '$n1 - $n2';
-        } else if (currentTopic == 'mul') {
-          n1 = randomRange(10, 40); n2 = randomRange(5, 20); ans = n1 * n2; text = '$n1 × $n2';
-        } else if (currentTopic == 'div') {
-          n2 = randomRange(5, 20); ans = randomRange(10, 40); n1 = n2 * ans; text = '$n1 ÷ $n2';
-        } else if (currentTopic == 'sqrt') {
-          ans = randomRange(21, 50); n1 = ans * ans; text = '√$n1';
-        } else if (currentTopic == 'cbrt') {
-          ans = randomRange(11, 15); n1 = ans * ans * ans; text = '∛$n1';
-        } else if (currentTopic == 'sq') {
-          ans = randomRange(26, 50); n1 = ans; text = '$n1²';
-        } else { // cb
-          ans = randomRange(11, 15); n1 = ans; text = '$n1³';
-        }
-        break;
-
-      case 'advanced':
-      default:
-        if (currentTopic == 'add') {
-          n1 = randomRange(500, 5000); n2 = randomRange(500, 5000); ans = n1 + n2; text = '$n1 + $n2';
-        } else if (currentTopic == 'sub') {
-          n1 = randomRange(1000, 5000); n2 = randomRange(500, n1 - 100); ans = n1 - n2; text = '$n1 - $n2';
-        } else if (currentTopic == 'mul') {
-          n1 = randomRange(12, 100); n2 = randomRange(12, 100); ans = n1 * n2; text = '$n1 × $n2';
-        } else if (currentTopic == 'div') {
-          n2 = randomRange(12, 100); ans = randomRange(12, 100); n1 = n2 * ans; text = '$n1 ÷ $n2';
-        } else if (currentTopic == 'sqrt') {
-          ans = randomRange(51, 100); n1 = ans * ans; text = '√$n1';
-        } else if (currentTopic == 'cbrt') {
-          ans = randomRange(16, 25); n1 = ans * ans * ans; text = '∛$n1';
-        } else if (currentTopic == 'sq') {
-          ans = randomRange(51, 100); n1 = ans; text = '$n1²';
-        } else { // cb
-          ans = randomRange(16, 25); n1 = ans; text = '$n1³';
-        }
-        break;
+    if (currentTopic == 'add') {
+      if (widget.level == 'easy') { n1 = randomRange(1, 20); n2 = randomRange(1, 20); }
+      else if (widget.level == 'medium') { n1 = randomRange(10, 100); n2 = randomRange(10, 100); }
+      else if (widget.level == 'hard') { n1 = randomRange(100, 1000); n2 = randomRange(100, 1000); }
+      else { n1 = randomRange(500, 5000); n2 = randomRange(500, 5000); }
+      ans = n1 + n2; text = '$n1 + $n2';
+    } else if (currentTopic == 'sub') {
+      if (widget.level == 'easy') { n1 = randomRange(5, 20); n2 = randomRange(1, n1 - 1); }
+      else if (widget.level == 'medium') { n1 = randomRange(20, 100); n2 = randomRange(10, n1 - 5); }
+      else if (widget.level == 'hard') { n1 = randomRange(200, 1000); n2 = randomRange(100, n1 - 10); }
+      else { n1 = randomRange(1000, 5000); n2 = randomRange(500, n1 - 100); }
+      ans = n1 - n2; text = '$n1 - $n2';
+    } else if (currentTopic == 'mul') {
+      int maxN1 = min(widget.tableLimit, widget.level == 'easy' ? 10 : widget.level == 'medium' ? 20 : 30);
+      n1 = randomRange(1, maxN1);
+      n2 = randomRange(1, widget.level == 'easy' ? 10 : widget.level == 'medium' ? 12 : 20);
+      ans = n1 * n2; text = '$n1 × $n2';
+    } else if (currentTopic == 'div') {
+      n2 = randomRange(2, widget.level == 'easy' ? 10 : widget.level == 'medium' ? 12 : 20);
+      int ansVal = randomRange(1, widget.level == 'easy' ? 10 : widget.level == 'medium' ? 15 : 30);
+      n1 = n2 * ansVal;
+      ans = ansVal; text = '$n1 ÷ $n2';
+    } else if (currentTopic == 'sq') {
+      int maxRange = min(widget.squareLimit, widget.level == 'easy' ? 15 : widget.level == 'medium' ? 30 : 50);
+      n1 = randomRange(2, maxRange);
+      ans = n1 * n1; text = '$n1²';
+    } else if (currentTopic == 'cb') {
+      int maxRange = min(widget.cubeLimit, widget.level == 'easy' ? 10 : widget.level == 'medium' ? 25 : 50);
+      n1 = randomRange(2, maxRange);
+      ans = n1 * n1 * n1; text = '$n1³';
+    } else { // frac
+      final item = _fractionData[rand.nextInt(_fractionData.length)];
+      if (rand.nextBool()) {
+        text = item['promptFrac']!;
+        ans = item['ansFrac']!;
+      } else {
+        text = item['promptPerc']!;
+        ans = item['ansPerc']!;
+      }
     }
 
     setState(() {
@@ -1645,10 +1754,7 @@ class _PracticeSessionScreenState extends State<PracticeSessionScreen> {
       _inputBuffer += value;
     });
 
-    final valNum = int.tryParse(_inputBuffer);
-    if (valNum == null) return;
-
-    if (valNum == _correctAnswer) {
+    if (_checkAnswerMatch(_inputBuffer, _correctAnswer)) {
       setState(() {
         _score++;
         _totalQuestions++;
@@ -1677,8 +1783,7 @@ class _PracticeSessionScreenState extends State<PracticeSessionScreen> {
   void _submitAnswer() {
     if (_gameEnded) return;
 
-    final ansNum = int.tryParse(_inputBuffer);
-    final isCorrect = ansNum != null && ansNum == _correctAnswer;
+    final isCorrect = _checkAnswerMatch(_inputBuffer, _correctAnswer);
 
     setState(() {
       _totalQuestions++;
@@ -2081,8 +2186,9 @@ class _PracticeSessionScreenState extends State<PracticeSessionScreen> {
           ),
           Row(
             children: [
-              _buildKey('⌫', action: _handleBackspace),
+              _buildKey('.'),
               _buildKey('0'),
+              _buildKey('⌫', action: _handleBackspace),
               _buildKey('Submit', action: _submitAnswer, isAction: true),
             ],
           ),

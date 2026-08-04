@@ -3,6 +3,32 @@ import './App.css';
 
 const BACKEND_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
 
+const FRACTION_PERCENTAGE_DATA = [
+  { fraction: "1", percentDisplay: "100%", val: 100, promptFrac: "1 = ? %", ansFrac: "100", promptPerc: "100% = ?", ansPerc: "1" },
+  { fraction: "1/2", percentDisplay: "50%", val: 50, promptFrac: "1/2 = ? %", ansFrac: "50", promptPerc: "50% = 1/?", ansPerc: "2" },
+  { fraction: "1/3", percentDisplay: "33.33% = 33 ⅓%", val: 33.33, promptFrac: "1/3 = ? %", ansFrac: "33.33", promptPerc: "33.33% = 1/?", ansPerc: "3" },
+  { fraction: "1/4", percentDisplay: "25%", val: 25, promptFrac: "1/4 = ? %", ansFrac: "25", promptPerc: "25% = 1/?", ansPerc: "4" },
+  { fraction: "1/5", percentDisplay: "20%", val: 20, promptFrac: "1/5 = ? %", ansFrac: "20", promptPerc: "20% = 1/?", ansPerc: "5" },
+  { fraction: "1/6", percentDisplay: "16.66% = 16 ⅔%", val: 16.66, promptFrac: "1/6 = ? %", ansFrac: "16.66", promptPerc: "16.66% = 1/?", ansPerc: "6" },
+  { fraction: "1/7", percentDisplay: "14.28% = 14 ⅔%", val: 14.28, promptFrac: "1/7 = ? %", ansFrac: "14.28", promptPerc: "14.28% = 1/?", ansPerc: "7" },
+  { fraction: "1/8", percentDisplay: "12.5% = 12 ½%", val: 12.5, promptFrac: "1/8 = ? %", ansFrac: "12.5", promptPerc: "12.5% = 1/?", ansPerc: "8" },
+  { fraction: "1/9", percentDisplay: "11.11% = 11 ⅑%", val: 11.11, promptFrac: "1/9 = ? %", ansFrac: "11.11", promptPerc: "11.11% = 1/?", ansPerc: "9" },
+  { fraction: "1/10", percentDisplay: "10%", val: 10, promptFrac: "1/10 = ? %", ansFrac: "10", promptPerc: "10% = 1/?", ansPerc: "10" },
+  { fraction: "1/11", percentDisplay: "9.09% = 9 ¹/₁₁%", val: 9.09, promptFrac: "1/11 = ? %", ansFrac: "9.09", promptPerc: "9.09% = 1/?", ansPerc: "11" },
+  { fraction: "1/12", percentDisplay: "8.33% = 8 ⅓%", val: 8.33, promptFrac: "1/12 = ? %", ansFrac: "8.33", promptPerc: "8.33% = 1/?", ansPerc: "12" },
+  { fraction: "1/13", percentDisplay: "7.69% = 7 ⁹/₁₃%", val: 7.69, promptFrac: "1/13 = ? %", ansFrac: "7.69", promptPerc: "7.69% = 1/?", ansPerc: "13" },
+  { fraction: "1/14", percentDisplay: "7.14% = 7 ⅐%", val: 7.14, promptFrac: "1/14 = ? %", ansFrac: "7.14", promptPerc: "7.14% = 1/?", ansPerc: "14" },
+  { fraction: "1/15", percentDisplay: "6.66% = 6 ⅔%", val: 6.66, promptFrac: "1/15 = ? %", ansFrac: "6.66", promptPerc: "6.66% = 1/?", ansPerc: "15" },
+  { fraction: "1/16", percentDisplay: "6.25%", val: 6.25, promptFrac: "1/16 = ? %", ansFrac: "6.25", promptPerc: "6.25% = 1/?", ansPerc: "16" },
+  { fraction: "1/18", percentDisplay: "5.55% = 5 ⁵/₉%", val: 5.55, promptFrac: "1/18 = ? %", ansFrac: "5.55", promptPerc: "5.55% = 1/?", ansPerc: "18" },
+  { fraction: "1/20", percentDisplay: "5%", val: 5, promptFrac: "1/20 = ? %", ansFrac: "5", promptPerc: "5% = 1/?", ansPerc: "20" },
+  { fraction: "1/24", percentDisplay: "4.16% = 4 ⅙%", val: 4.16, promptFrac: "1/24 = ? %", ansFrac: "4.16", promptPerc: "4.16% = 1/?", ansPerc: "24" },
+  { fraction: "1/25", percentDisplay: "4%", val: 4, promptFrac: "1/25 = ? %", ansFrac: "4", promptPerc: "4% = 1/?", ansPerc: "25" },
+  { fraction: "1/30", percentDisplay: "3.33% = 3 ⅓%", val: 3.33, promptFrac: "1/30 = ? %", ansFrac: "3.33", promptPerc: "3.33% = 1/?", ansPerc: "30" },
+  { fraction: "1/40", percentDisplay: "2.5%", val: 2.5, promptFrac: "1/40 = ? %", ansFrac: "2.5", promptPerc: "2.5% = 1/?", ansPerc: "40" },
+  { fraction: "1/50", percentDisplay: "2%", val: 2, promptFrac: "1/50 = ? %", ansFrac: "2", promptPerc: "2% = 1/?", ansPerc: "50" }
+];
+
 const translations = {
   en: {
     workout: "Mental Math Workout",
@@ -86,11 +112,17 @@ function App() {
   const [authError, setAuthError] = useState('');
   const [authLoading, setAuthLoading] = useState(false);
 
-  // Configuration State
+  // Configuration State & Range Selectors
   const [selectedTopics, setSelectedTopics] = useState(['add']);
   const [selectedLevel, setSelectedLevel] = useState('easy');
   const [selectedDuration, setSelectedDuration] = useState(60); // 30, 60, 120, 300, 'custom'
   const [customDurationVal, setCustomDurationVal] = useState('90');
+  
+  // Custom Ranges
+  const [tableLimit, setTableLimit] = useState(30);   // Multiplication tables up to 30
+  const [squareLimit, setSquareLimit] = useState(50); // Squares 1 to 50
+  const [cubeLimit, setCubeLimit] = useState(50);     // Cubes 1 to 50
+  const [isFracModalOpen, setIsFracModalOpen] = useState(false);
 
   // Math Game State
   const [isPlaying, setIsPlaying] = useState(false);
@@ -314,12 +346,14 @@ function App() {
     }
   };
 
+  const ALL_TOPICS = ['add', 'sub', 'mul', 'div', 'sq', 'cb', 'frac'];
+
   const handleTopicToggle = (id) => {
     if (id === 'mix') {
-      if (selectedTopics.length === 8) {
+      if (selectedTopics.length === ALL_TOPICS.length) {
         setSelectedTopics(['add']);
       } else {
-        setSelectedTopics(['add', 'sub', 'mul', 'div', 'sqrt', 'cbrt', 'sq', 'cb']);
+        setSelectedTopics(ALL_TOPICS);
       }
       return;
     }
@@ -347,94 +381,68 @@ function App() {
     window.open(`${BACKEND_URL}/google-mock-auth.html`, 'google_auth', `width=${width},height=${height},left=${left},top=${top}`);
   };
 
+  // Helper for answer comparison supporting int, decimal, string
+  const checkAnswerMatch = (inputVal, expected) => {
+    if (inputVal === undefined || inputVal === null) return false;
+    const cleanInput = String(inputVal).trim().toLowerCase().replace('%', '');
+    const cleanExpected = String(expected).trim().toLowerCase().replace('%', '');
+    if (cleanInput === cleanExpected) return true;
+    const n1 = parseFloat(cleanInput);
+    const n2 = parseFloat(cleanExpected);
+    if (!isNaN(n1) && !isNaN(n2)) {
+      return Math.abs(n1 - n2) < 0.02;
+    }
+    return false;
+  };
+
   // Generate question
   const generateQuestion = () => {
     const topic = selectedTopics[Math.floor(Math.random() * selectedTopics.length)];
 
-    let n1, n2, ans, text;
+    let ans, text;
     const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-    switch (selectedLevel) {
-      case 'easy':
-        if (topic === 'add') {
-          n1 = rand(1, 20); n2 = rand(1, 20); ans = n1 + n2; text = `${n1} + ${n2}`;
-        } else if (topic === 'sub') {
-          n1 = rand(5, 20); n2 = rand(1, n1 - 1); ans = n1 - n2; text = `${n1} - ${n2}`;
-        } else if (topic === 'mul') {
-          n1 = rand(1, 10); n2 = rand(1, 10); ans = n1 * n2; text = `${n1} × ${n2}`;
-        } else if (topic === 'div') {
-          n2 = rand(1, 10); ans = rand(1, 10); n1 = n2 * ans; text = `${n1} ÷ ${n2}`;
-        } else if (topic === 'sqrt') {
-          ans = rand(2, 10); n1 = ans * ans; text = `√${n1}`;
-        } else if (topic === 'cbrt') {
-          ans = rand(2, 5); n1 = ans * ans * ans; text = `∛${n1}`;
-        } else if (topic === 'sq') {
-          ans = rand(2, 12); n1 = ans; text = `${n1}²`;
-        } else { // cb
-          ans = rand(2, 5); n1 = ans; text = `${n1}³`;
-        }
-        break;
-
-      case 'medium':
-        if (topic === 'add') {
-          n1 = rand(10, 100); n2 = rand(10, 100); ans = n1 + n2; text = `${n1} + ${n2}`;
-        } else if (topic === 'sub') {
-          n1 = rand(20, 100); n2 = rand(10, n1 - 5); ans = n1 - n2; text = `${n1} - ${n2}`;
-        } else if (topic === 'mul') {
-          n1 = rand(2, 15); n2 = rand(2, 15); ans = n1 * n2; text = `${n1} × ${n2}`;
-        } else if (topic === 'div') {
-          n2 = rand(2, 12); ans = rand(2, 12); n1 = n2 * ans; text = `${n1} ÷ ${n2}`;
-        } else if (topic === 'sqrt') {
-          ans = rand(11, 20); n1 = ans * ans; text = `√${n1}`;
-        } else if (topic === 'cbrt') {
-          ans = rand(6, 10); n1 = ans * ans * ans; text = `∛${n1}`;
-        } else if (topic === 'sq') {
-          ans = rand(13, 25); n1 = ans; text = `${n1}²`;
-        } else { // cb
-          ans = rand(6, 10); n1 = ans; text = `${n1}³`;
-        }
-        break;
-
-      case 'hard':
-        if (topic === 'add') {
-          n1 = rand(100, 1000); n2 = rand(100, 1000); ans = n1 + n2; text = `${n1} + ${n2}`;
-        } else if (topic === 'sub') {
-          n1 = rand(200, 1000); n2 = rand(100, n1 - 10); ans = n1 - n2; text = `${n1} - ${n2}`;
-        } else if (topic === 'mul') {
-          n1 = rand(10, 40); n2 = rand(5, 20); ans = n1 * n2; text = `${n1} × ${n2}`;
-        } else if (topic === 'div') {
-          n2 = rand(5, 20); ans = rand(10, 40); n1 = n2 * ans; text = `${n1} ÷ ${n2}`;
-        } else if (topic === 'sqrt') {
-          ans = rand(21, 50); n1 = ans * ans; text = `√${n1}`;
-        } else if (topic === 'cbrt') {
-          ans = rand(11, 15); n1 = ans * ans * ans; text = `∛${n1}`;
-        } else if (topic === 'sq') {
-          ans = rand(26, 50); n1 = ans; text = `${n1}²`;
-        } else { // cb
-          ans = rand(11, 15); n1 = ans; text = `${n1}³`;
-        }
-        break;
-
-      case 'advanced':
-      default:
-        if (topic === 'add') {
-          n1 = rand(500, 5000); n2 = rand(500, 5000); ans = n1 + n2; text = `${n1} + ${n2}`;
-        } else if (topic === 'sub') {
-          n1 = rand(1000, 5000); n2 = rand(500, n1 - 100); ans = n1 - n2; text = `${n1} - ${n2}`;
-        } else if (topic === 'mul') {
-          n1 = rand(12, 100); n2 = rand(12, 100); ans = n1 * n2; text = `${n1} × ${n2}`;
-        } else if (topic === 'div') {
-          n2 = rand(12, 100); ans = rand(12, 100); n1 = n2 * ans; text = `${n1} ÷ ${n2}`;
-        } else if (topic === 'sqrt') {
-          ans = rand(51, 100); n1 = ans * ans; text = `√${n1}`;
-        } else if (topic === 'cbrt') {
-          ans = rand(16, 25); n1 = ans * ans * ans; text = `∛${n1}`;
-        } else if (topic === 'sq') {
-          ans = rand(51, 100); n1 = ans; text = `${n1}²`;
-        } else { // cb
-          ans = rand(16, 25); n1 = ans; text = `${n1}³`;
-        }
-        break;
+    if (topic === 'add') {
+      let n1, n2;
+      if (selectedLevel === 'easy') { n1 = rand(1, 20); n2 = rand(1, 20); }
+      else if (selectedLevel === 'medium') { n1 = rand(10, 100); n2 = rand(10, 100); }
+      else if (selectedLevel === 'hard') { n1 = rand(100, 1000); n2 = rand(100, 1000); }
+      else { n1 = rand(500, 5000); n2 = rand(500, 5000); }
+      ans = n1 + n2; text = `${n1} + ${n2}`;
+    } else if (topic === 'sub') {
+      let n1, n2;
+      if (selectedLevel === 'easy') { n1 = rand(5, 20); n2 = rand(1, n1 - 1); }
+      else if (selectedLevel === 'medium') { n1 = rand(20, 100); n2 = rand(10, n1 - 5); }
+      else if (selectedLevel === 'hard') { n1 = rand(200, 1000); n2 = rand(100, n1 - 10); }
+      else { n1 = rand(1000, 5000); n2 = rand(500, n1 - 100); }
+      ans = n1 - n2; text = `${n1} - ${n2}`;
+    } else if (topic === 'mul') {
+      let maxN1 = Math.min(tableLimit, selectedLevel === 'easy' ? 10 : selectedLevel === 'medium' ? 20 : 30);
+      let n1 = rand(1, maxN1);
+      let n2 = rand(1, selectedLevel === 'easy' ? 10 : selectedLevel === 'medium' ? 12 : 20);
+      ans = n1 * n2; text = `${n1} × ${n2}`;
+    } else if (topic === 'div') {
+      let n2 = rand(2, selectedLevel === 'easy' ? 10 : selectedLevel === 'medium' ? 12 : 20);
+      let ansVal = rand(1, selectedLevel === 'easy' ? 10 : selectedLevel === 'medium' ? 15 : 30);
+      let n1 = n2 * ansVal;
+      ans = ansVal; text = `${n1} ÷ ${n2}`;
+    } else if (topic === 'sq') {
+      let maxRange = Math.min(squareLimit, selectedLevel === 'easy' ? 15 : selectedLevel === 'medium' ? 30 : 50);
+      let n1 = rand(2, maxRange);
+      ans = n1 * n1; text = `${n1}²`;
+    } else if (topic === 'cb') {
+      let maxRange = Math.min(cubeLimit, selectedLevel === 'easy' ? 10 : selectedLevel === 'medium' ? 25 : 50);
+      let n1 = rand(2, maxRange);
+      ans = n1 * n1 * n1; text = `${n1}³`;
+    } else { // frac
+      const item = FRACTION_PERCENTAGE_DATA[Math.floor(Math.random() * FRACTION_PERCENTAGE_DATA.length)];
+      if (Math.random() > 0.5) {
+        text = item.promptFrac;
+        ans = item.ansFrac;
+      } else {
+        text = item.promptPerc;
+        ans = item.ansPerc;
+      }
     }
 
     setQuestionText(text);
@@ -477,10 +485,7 @@ function App() {
     const val = e.target.value;
     setUserAnswer(val);
 
-    const valNum = parseInt(val, 10);
-    if (isNaN(valNum)) return;
-
-    if (valNum === correctAnswer) {
+    if (checkAnswerMatch(val, correctAnswer)) {
       setScore(prev => prev + 1);
       setTotalQuestions(prev => prev + 1);
       setFeedback({ text: lang === 'en' ? 'Correct!' : 'सही उत्तर!', type: 'correct' });
@@ -500,8 +505,7 @@ function App() {
   // Form submit handles manual skips or incorrect answers
   const handleSubmit = (e) => {
     e.preventDefault();
-    const ansNum = parseInt(userAnswer, 10);
-    const isCorrect = (!isNaN(ansNum) && ansNum === correctAnswer);
+    const isCorrect = checkAnswerMatch(userAnswer, correctAnswer);
 
     setTotalQuestions(prev => prev + 1);
     if (isCorrect) {
@@ -697,22 +701,84 @@ function App() {
                       { id: 'sub', label: lang === 'en' ? 'Subtraction (-)' : 'घटाव (-)' },
                       { id: 'mul', label: lang === 'en' ? 'Multiplication (×)' : 'गुणा (×)' },
                       { id: 'div', label: lang === 'en' ? 'Division (÷)' : 'भाग (÷)' },
-                      { id: 'sqrt', label: lang === 'en' ? 'Square Root (√)' : 'वर्गमूल (√)' },
-                      { id: 'cbrt', label: lang === 'en' ? 'Cube Root (∛)' : 'घनमूल (∛)' },
                       { id: 'sq', label: lang === 'en' ? 'Squares (x²)' : 'वर्ग (x²)' },
                       { id: 'cb', label: lang === 'en' ? 'Cubes (x³)' : 'घन (x³)' },
+                      { id: 'frac', label: lang === 'en' ? 'Fraction to % (a/b)' : 'भिन्न से % (a/b)' },
                       { id: 'mix', label: lang === 'en' ? 'Select All' : 'सभी चुनें' }
                     ].map(item => (
                       <button 
                         key={item.id} 
                         onClick={() => handleTopicToggle(item.id)}
-                        className={`option-btn ${selectedTopics.includes(item.id) || (item.id === 'mix' && selectedTopics.length === 8) ? 'active' : ''}`}
+                        className={`option-btn ${selectedTopics.includes(item.id) || (item.id === 'mix' && selectedTopics.length === 7) ? 'active' : ''}`}
                       >
                         {item.label}
                       </button>
                     ))}
                   </div>
                 </div>
+
+                {/* Multiplication Tables Range Limit (Up to 30) */}
+                {selectedTopics.includes('mul') && (
+                  <div className="select-group">
+                    <label>{lang === 'en' ? 'Multiplication Table Limit (up to 30)' : 'गुणन तालिका सीमा (30 तक)'}</label>
+                    <div className="option-grid" style={{ gridTemplateColumns: 'repeat(5, 1fr)' }}>
+                      {[10, 15, 20, 25, 30].map(val => (
+                        <button
+                          key={val}
+                          onClick={() => setTableLimit(val)}
+                          className={`option-btn ${tableLimit === val ? 'active' : ''}`}
+                        >
+                          Up to {val}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Squares Range Limit (Up to 50) */}
+                {selectedTopics.includes('sq') && (
+                  <div className="select-group">
+                    <label>{lang === 'en' ? 'Squares Limit (1 to 50)' : 'वर्ग सीमा (1 से 50)'}</label>
+                    <div className="option-grid" style={{ gridTemplateColumns: 'repeat(5, 1fr)' }}>
+                      {[10, 20, 30, 40, 50].map(val => (
+                        <button
+                          key={val}
+                          onClick={() => setSquareLimit(val)}
+                          className={`option-btn ${squareLimit === val ? 'active' : ''}`}
+                        >
+                          1 to {val}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Cubes Range Limit (Up to 50) */}
+                {selectedTopics.includes('cb') && (
+                  <div className="select-group">
+                    <label>{lang === 'en' ? 'Cubes Limit (1 to 50)' : 'घन सीमा (1 से 50)'}</label>
+                    <div className="option-grid" style={{ gridTemplateColumns: 'repeat(5, 1fr)' }}>
+                      {[10, 20, 30, 40, 50].map(val => (
+                        <button
+                          key={val}
+                          onClick={() => setCubeLimit(val)}
+                          className={`option-btn ${cubeLimit === val ? 'active' : ''}`}
+                        >
+                          1 to {val}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <button 
+                  type="button" 
+                  onClick={() => setIsFracModalOpen(true)} 
+                  className="btn btn-light w-100" 
+                  style={{ margin: '0.6rem 0 1rem 0', fontWeight: 600, border: '1px solid var(--border-color)', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}
+                >
+                  📖 View Fraction ↔ Percentage Speed Reference Chart
+                </button>
 
                 <div className="select-group">
                   <label>{translations[lang].levelLabel}</label>
@@ -792,7 +858,8 @@ function App() {
                   <form onSubmit={handleSubmit} className="math-answer-form">
                     <input
                       ref={inputRef}
-                      type="number"
+                      type="text"
+                      inputMode="decimal"
                       value={userAnswer}
                       onChange={handleInputChange}
                       placeholder={lang === 'en' ? "Enter answer" : "उत्तर दर्ज करें"}
@@ -1079,8 +1146,32 @@ function App() {
           </div>
         </div>
       )}
+
+      {/* Fraction ↔ Percentage Speed Reference Modal */}
+      {isFracModalOpen && (
+        <div className="modal-overlay" style={{ zIndex: 1100 }}>
+          <div className="auth-card relative" style={{ maxWidth: '650px', maxHeight: '85vh', overflowY: 'auto' }}>
+            <button onClick={() => setIsFracModalOpen(false)} className="close-modal-x" title="Close Panel">✕</button>
+            <h2 style={{ fontSize: '1.4rem', marginBottom: '0.3rem' }}>Fraction ↔ Percentage Speed Chart</h2>
+            <p className="auth-subtitle">Essential conversions for competitive exams (1 to 1/50)</p>
+            
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(180px, 1fr))', gap: '10px', marginTop: '1.2rem', textAlign: 'left' }}>
+              {FRACTION_PERCENTAGE_DATA.map((item, idx) => (
+                <div key={idx} style={{ padding: '10px 14px', borderRadius: '8px', border: '1px solid var(--border-color)', backgroundColor: 'var(--bg-primary)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <span style={{ fontWeight: 800, fontSize: '1.1rem', color: 'var(--text-primary)' }}>{item.fraction}</span>
+                  <span style={{ fontWeight: 700, fontSize: '0.95rem', color: '#06b6d4', fontFamily: 'monospace' }}>{item.percentDisplay}</span>
+                </div>
+              ))}
+            </div>
+            <button onClick={() => setIsFracModalOpen(false)} className="btn btn-dark w-100" style={{ marginTop: '1.5rem' }}>
+              Close Reference Chart
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
 
 export default App;
+
