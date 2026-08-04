@@ -266,7 +266,7 @@ class DashboardScreen extends StatefulWidget {
 }
 
 class _DashboardScreenState extends State<DashboardScreen> {
-  static const String _currentVersion = '1.0.0';
+  static const String _currentVersion = '1.2.0';
   // Production backend URL — hardcoded, no user-editable config
   static const String _baseUrl = 'https://calx-server.onrender.com';
   List<dynamic> _recentScores = [];
